@@ -10,6 +10,8 @@ All text lives in `index.html`. Search for the words in quotes to find them.
 - [ ] **What each package includes.** These are the lists under Bronze, Silver and Gold. Make sure the team can deliver every item.
 - [ ] **Season goals.** The sample goals are "Qualify for the national finals. Cut drag below 0.30 N. Grow our partner programme."
 - [ ] **Dates.** Instagram showed no year, so the dates assume 2026: "26–27 Aug 2026", "20 Aug 2026" and "26 Jul 2026".
+- [ ] **Regional Finals venue and size.** The site says "Monash University Malaysia. 240 students from 40 schools across Kuala Lumpur, Selangor and Putrajaya." This comes from Monash University Malaysia's news article about the event (monash.edu.my, Aug 2026). Confirm it with the team.
+- [ ] **"Recommended" label** on the Silver package. It is a suggestion, not a sales claim. Remove it if the team prefers.
 - [ ] **Regional Finals result.** It currently says "Race debut of the SA-X". Add the placing, for example "3rd overall".
 - [ ] **Reply promise.** The contact section says "we will reply within two school days". Change it or remove it.
 

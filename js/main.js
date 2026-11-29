@@ -1,4 +1,4 @@
-// Silver Arrows: menu, scroll reveal, photo viewer, prospectus check, contact form.
+// Silver Arrows: menu, scroll reveal, photo viewer, contact form, copy buttons, back to top.
 // Plain ES5 so it runs on old iPads and phones too.
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,10 +12,16 @@
     menu.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menuIcon.setAttribute('href', open ? '#i-close' : '#i-menu');
+    var icon = open ? '#i-close' : '#i-menu';
+    menuIcon.setAttribute('href', icon);
+    menuIcon.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', icon); // iOS 12.0/12.1
   }
   menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+  menu.addEventListener('click', function (e) {
+    // The tap can land on the number span inside a link, so walk up to the link.
+    var el = e.target;
+    while (el && el !== menu) { if (el.tagName === 'A') { setMenu(false); return; } el = el.parentNode; }
+  });
 
   /* ---------- Scroll reveal ---------- */
   var reveals = document.querySelectorAll('.reveal');
@@ -92,6 +98,8 @@
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
         form.reset();
+        pkgField.value = ''; // hidden fields keep their value through reset()
+        lastAuto = '';
         done.hidden = false;
       })
       .catch(function () {
@@ -118,6 +126,7 @@
   });
 
   /* ---------- Copy to clipboard (with a fallback for older phones) ---------- */
+  var srStatus = document.getElementById('sr-status');
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text; ta.setAttribute('readonly', '');
@@ -132,9 +141,12 @@
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
       function done(ok) {
-        btn.textContent = ok ? 'Copied' : 'Press and hold to copy';
+        var msg = ok ? 'Copied' : 'Press and hold to copy';
+        btn.textContent = msg;
         btn.classList.toggle('done', ok);
-        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+        if (srStatus) srStatus.textContent = ok ? text + ' copied' : 'Could not copy. ' + msg + '.';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
       }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
