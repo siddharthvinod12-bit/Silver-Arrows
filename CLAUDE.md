@@ -1,59 +1,66 @@
 # Silver Arrows: project memory
 
 Claude reads this file at the start of every session. Keep it short and up to date.
-When something changes (a decision, a status, a filled-in placeholder), update this file in the same commit.
+When something changes (a decision, a status, a filled-in detail), update this file in the same commit.
 
 ## What this is
-- Website for **Silver Arrows**, a student STEM Racing team (formerly called F1 in Schools).
+- The website is for a friend's team, **Silver Arrows STEM Racing Team** (Instagram @silverarrows_srt).
+- The team is 5 students from The International School @ ParkCity, Kuala Lumpur, **Malaysia**, competing in STEM Racing Malaysia (formerly called F1 in Schools).
+- The site exists to win sponsors and impress brand/marketing judges. The audience is Malaysian companies plus a global one.
 - Live site: https://siddharthvinod12-bit.github.io/Silver-Arrows/ (GitHub Pages, `main` branch, `/ (root)`).
-- Sponsorship prices are in AED.
+- Prices are in **MYR (RM)** only.
+
+## Real facts (from the team's Instagram)
+- Slogan: "Greatness Engineered". Logo: a split arrowhead that stands for speed and aerodynamics.
+- Car: SA-X, glossy black, race number 7, drag force 0.33 N, top speed 80 km/h.
+- Partners:
+  - Signatric: main sponsor, funding and part manufacturing.
+  - bringCAD: funding and CAD support.
+  - TR Colossum Motorsport: paying sponsor, funding and parts.
+  - Tempest Racing: media partner.
+- Timeline (year assumed 2026):
+  - 26 Jul: partners announced.
+  - 20 Aug: SA-X revealed.
+  - 26–27 Aug: Central Regional Finals.
 
 ## Hard rules
 - Never use "F1", "Formula 1" or "Formula One" in the site name, URL, title or handles. Competition rules ban it.
-- Never use the official STEM Racing logo.
-- Keep all text short and plain.
-- Mark every placeholder with `[BRACKETS]` so the team can find them. Search `index.html` for `[`.
+- Never use the official STEM Racing logo as site branding.
+- No `[BRACKETS]` on the site. The user chose realistic sample text instead. Every sample item is listed in `PLACEHOLDERS.md`; keep that list current.
+- Never invent results, reach numbers or people's names. Leave them out and list them in `PLACEHOLDERS.md`.
+- Keep text short and plain.
 
 ## Tech
-- Plain HTML, CSS and a little JS. No build step, no frameworks, no web fonts, no heavy libraries.
-- Mobile first. Must look good on phones and iPads. Test at 390px, 820px and 1440px, with no sideways scroll.
-- Files:
-  - `index.html`: all 8 sections (hero, about, team, car, results, sponsors, reach, contact).
-  - `css/style.css`: all colours are OKLCH variables in the `:root` block at the top.
-  - `js/main.js`: mobile menu, gallery carousel, lightbox, scroll reveal, contact form.
-  - `images/`: SVG placeholders.
-  - `docs/`: put the sponsorship prospectus PDF here.
+- Plain HTML, CSS and ES5 JS. No build step, no frameworks.
+- Must work on every device, including old iPads (iOS 12+), Android, Safari, Chrome, Firefox. In CSS, avoid:
+  - `color-mix`, `oklch`, `inset`, `:has` and flexbox `gap` (use grid gap or margins).
+  - `clamp()` without a plain fallback line before it.
+- Font: Archivo variable (wdth 62–125, wght 100–900), self-hosted as `fonts/archivo-var.woff2` (73 KB).
+- Images: each photo is WebP plus a JPG/PNG fallback in `<picture>`, with width/height set. Lazy images must have a defined width so nothing shifts while loading.
 - There is no `.nojekyll` file, on purpose, so Pages leaves the hidden `.claude/` folder off the public site.
-- The contact form posts to Formspree. It needs `[FORMSPREE FORM ID]` filled in.
+- Test at 320, 390, 820, 1180 and 1440 px: no sideways scroll, no console errors, no layout shift.
 
-## Design decisions
-- Apple-style look: light and dark sections alternate edge to edge, under a frosted-glass nav.
-  Body text is 17px, headlines are weight 600, and buttons are pills.
-- The reference is `.claude/design/apple.DESIGN.md` (on the skills branch, PR #2).
-- Colours are black and white with copper, and the hero name has a metallic finish.
-- The user-selectable colour themes were removed at the user's request. Do not add them back.
-- Motion follows the ux-motion rules (skills branch):
-  - Durations: 120ms press, about 220ms UI, closing faster than opening.
-  - Ease-out for things entering, ease-in for things leaving.
-  - Respect `prefers-reduced-motion`.
-- Every text colour pair must pass WCAG AA (4.5:1).
-- Council verdict (Nov 2026): keep Apple style and tighten toward a Swiss grid. Effects added:
-  - a faint CSS blueprint grid on the dark sections
-  - a copper measurement line under the hero car
-  - word-by-word reveal on section headlines
-  - a fade-out "Silver Arrows" footer
-  - a sponsor logo marquee that turns on by itself at 4 or more real logos, with a pause button
-- Rejected on purpose (bug or professionalism risk): sounds, custom or spotlight cursor, text scramble,
-  blur-in text, page transitions, parallax and stacking scroll cards. Do not add them back without asking.
-- `images/og.jpg` is the WhatsApp/LinkedIn link preview (1200x630). Regenerate it if the hero changes.
+## Design decisions (council verdict v2, Nov 2026)
+- Style: the team's own Instagram identity, built on a Swiss grid.
+  - Black, white and silver only. Sharp corners.
+  - Headlines in extended uppercase. Numbers in condensed.
+  - Left-aligned layout with hairline rules.
+- Background motifs: a giant faint arrowhead (hero only) and the black/white hazard-stripe bands. Nothing else.
+- Effects kept: a subtle fade-up on scroll, button hover/press states, the photo viewer, and a fading footer wordmark.
+- Rejected on purpose, so don't add them back without asking:
+  - sounds, custom or spotlight cursors, text scramble, blur-in text
+  - parallax, stacking cards, page transitions, word-by-word reveal
+  - a logo marquee (4 partners show better as a static grid)
+- Copper, rounded pill buttons, colour themes and the Apple-style look were all removed at the user's request ("looked like a kids website").
+- Icons are custom, built from triangle geometry (inline SVG sprite in `index.html`).
+- `images/og.jpg` is the share preview (1200×630). Regenerate it if the hero changes.
 
 ## Status (update this)
-- PR #1 (website) is merged into `main`.
-- PR #2 (Claude skills and Apple design reference, `claude/add-claude-skills`) is open.
-- GitHub Pages is live from `main`. Each push to `main` redeploys the site in about 1 minute.
-- Most placeholders are still unfilled. The list is in the PR #1 description.
+- The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
+- PR #2 (Claude skills, `claude/add-claude-skills`) is open.
+- Open items are in `PLACEHOLDERS.md`: prices, Formspree ID, email/WhatsApp, team names, prospectus PDF, and higher-res renders and logos.
 
 ## Working style (saves credits)
 - The user wants short, plain answers and low credit use.
-- Do not run deep-research, the council or other subagents unless the user asks for them.
-- One task per chat. Read only the part of a file you need.
+- Run deep-research or the council only when the user asks. The style/background/effects question has already been counciled twice; reuse the verdict above.
+- Ask before assuming facts about the team.
