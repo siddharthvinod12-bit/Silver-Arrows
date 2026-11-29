@@ -37,6 +37,15 @@ When something changes (a decision, a status, a filled-in placeholder), update t
   - Ease-out for things entering, ease-in for things leaving.
   - Respect `prefers-reduced-motion`.
 - Every text colour pair must pass WCAG AA (4.5:1).
+- Council verdict (Nov 2026): keep Apple style and tighten toward a Swiss grid. Effects added:
+  - a faint CSS blueprint grid on the dark sections
+  - a copper measurement line under the hero car
+  - word-by-word reveal on section headlines
+  - a fade-out "Silver Arrows" footer
+  - a sponsor logo marquee that turns on by itself at 4 or more real logos, with a pause button
+- Rejected on purpose (bug or professionalism risk): sounds, custom or spotlight cursor, text scramble,
+  blur-in text, page transitions, parallax and stacking scroll cards. Do not add them back without asking.
+- `images/og.jpg` is the WhatsApp/LinkedIn link preview (1200x630). Regenerate it if the hero changes.
 
 ## Status (update this)
 - PR #1 (website) is merged into `main`.

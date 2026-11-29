@@ -79,8 +79,35 @@
     setMenu(false);
   });
 
+  /* ---------- Word-by-word headline reveal ---------- */
+  // Section headlines fade in one word at a time. Screen readers get the full
+  // heading from aria-label. Skipped entirely when reduced motion is on.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.querySelectorAll('h2.reveal').forEach(function (h) {
+      h.setAttribute('aria-label', (h.innerText || h.textContent).replace(/\s+/g, ' ').trim());
+      var n = 0;
+      Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+        if (node.nodeType !== 3) return;               // keep <br> and other elements
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.setAttribute('aria-hidden', 'true');
+          w.style.setProperty('--wi', n++);
+          w.textContent = part;
+          frag.appendChild(w);
+        });
+        h.replaceChild(frag, node);
+      });
+      h.classList.remove('reveal');
+      h.classList.add('words', 'reveal-words');
+    });
+  }
+
   /* ---------- Scroll reveal ---------- */
-  var reveals = document.querySelectorAll('.reveal');
+  var reveals = document.querySelectorAll('.reveal, .reveal-words');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -90,6 +117,30 @@
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Sponsor logo marquee ---------- */
+  // Turns on by itself once 4 or more real logos (<img>) are in the row.
+  var logosWrap = document.querySelector('.logos-wrap');
+  var logoRow = logosWrap.querySelector('.logos');
+  var realLogos = logoRow.querySelectorAll('.logo-slot img').length;
+  if (realLogos >= 4 && !reduceMotion) {
+    var toggle = logosWrap.querySelector('.marquee-toggle');
+    Array.prototype.slice.call(logoRow.children).forEach(function (slot) {
+      var copy = slot.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');          // the copy is only for the loop
+      copy.querySelectorAll('img').forEach(function (img) { img.alt = ''; });
+      logoRow.appendChild(copy);
+    });
+    logoRow.style.setProperty('--marquee-time', (realLogos * 5) + 's');
+    logosWrap.classList.add('is-marquee');
+    toggle.hidden = false;
+    toggle.setAttribute('aria-pressed', 'false');
+    toggle.addEventListener('click', function () {
+      var paused = logosWrap.classList.toggle('is-paused');
+      toggle.setAttribute('aria-pressed', paused);
+      toggle.setAttribute('aria-label', paused ? 'Play sponsor logos' : 'Pause sponsor logos');
+    });
   }
 
   /* ---------- Contact form (Formspree, no page reload) ---------- */

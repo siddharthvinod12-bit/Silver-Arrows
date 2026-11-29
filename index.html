@@ -6,6 +6,14 @@
   <title>Silver Arrows | STEM Racing Team</title>
   <meta name="description" content="Silver Arrows is a student STEM Racing team. We design, build and race miniature cars. Sponsor us.">
   <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Silver Arrows | STEM Racing Team">
+  <meta property="og:description" content="Student engineers who design, build and race miniature cars. Sponsor us.">
+  <meta property="og:url" content="https://siddharthvinod12-bit.github.io/Silver-Arrows/">
+  <meta property="og:image" content="https://siddharthvinod12-bit.github.io/Silver-Arrows/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
@@ -22,6 +30,9 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9.2 9.6c.3 1.9 2.4 4 4.4 4.5l1-1.1 1.6.8c-.3 1-1.2 1.6-2.3 1.4-2.7-.5-5.2-3-5.6-5.6-.2-1.1.5-2 1.4-2.3l.8 1.6Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.6 5a2.1 2.1 0 0 1 3 3L8.2 18.4 4 20Z"/><path d="m13.5 7 3.5 3.5"/></symbol>
     <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></symbol>
@@ -73,7 +84,7 @@
 
     <figure class="hero-car reveal" style="--i:5">
       <!-- Placeholder render. Swap for a real photo of the car on a plain background when you have one. -->
-      <svg viewBox="0 0 1200 380" role="img" aria-label="Silver Arrows car">
+      <svg viewBox="0 0 1200 380" role="img" aria-label="Silver Arrows car with its overall length marked">
         <defs>
           <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#fbfbfd"/><stop offset=".32" stop-color="#c9ccd2"/>
@@ -113,6 +124,12 @@
         <!-- wheels -->
         <g><circle cx="300" cy="262" r="56" fill="#141518"/><circle cx="300" cy="262" r="36" fill="url(#rim)"/><circle cx="300" cy="262" r="9" fill="#141518"/></g>
         <g><circle cx="930" cy="262" r="56" fill="#141518"/><circle cx="930" cy="262" r="36" fill="url(#rim)"/><circle cx="930" cy="262" r="9" fill="#141518"/></g>
+        <!-- dimension line: overall length -->
+        <g class="dim" aria-hidden="true">
+          <path d="M118 334v32M1168 334v32M118 352h302M866 352h302"/>
+          <path class="dim-head" d="M118 352l14-6v12zM1168 352l-14-6v12z"/>
+          <text x="643" y="358" text-anchor="middle">[CAR LENGTH e.g. 210 mm]</text>
+        </g>
       </svg>
     </figure>
   </section>
@@ -317,11 +334,19 @@
       </div>
 
       <h3 class="logos-title center">Our sponsors</h3>
-      <!-- Logos with white backgrounds blend in automatically (mix-blend-mode: multiply). -->
-      <div class="logos">
-        <span class="logo-slot">[SPONSOR LOGO]</span>
-        <span class="logo-slot">[SPONSOR LOGO]</span>
-        <span class="logo-slot">[SPONSOR LOGO]</span>
+      <!-- Add logos as <span class="logo-slot"><img src="images/sponsor-name.png" alt="Sponsor name"></span>.
+           With 4 or more real logos the row scrolls by itself (with a pause button).
+           Logos with white backgrounds blend in automatically (mix-blend-mode: multiply). -->
+      <div class="logos-wrap">
+        <div class="logos">
+          <span class="logo-slot">[SPONSOR LOGO]</span>
+          <span class="logo-slot">[SPONSOR LOGO]</span>
+          <span class="logo-slot">[SPONSOR LOGO]</span>
+        </div>
+        <button class="chip-btn marquee-toggle" aria-label="Pause sponsor logos" hidden>
+          <svg class="ic swap swap-a"><use href="#i-pause"/></svg>
+          <svg class="ic swap swap-b"><use href="#i-play"/></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -352,6 +377,12 @@
             <svg class="ic"><use href="#i-mail"/></svg>
             <div><strong>[CONTACT NAME]</strong>, [CONTACT ROLE e.g. Team Manager]<br>
               <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a></div>
+          </li>
+          <li>
+            <svg class="ic"><use href="#i-chat"/></svg>
+            <div><strong>WhatsApp</strong><br>
+              <!-- Number in international format, digits only, e.g. 971501234567 -->
+              <a href="https://wa.me/[WHATSAPP NUMBER]" target="_blank" rel="noopener">[WHATSAPP NUMBER e.g. +971 50 123 4567]</a></div>
           </li>
           <li>
             <svg class="ic"><use href="#i-insta"/></svg>
@@ -385,6 +416,7 @@
     <p>© <span id="year">2026</span> Silver Arrows · [SCHOOL NAME]</p>
     <p class="fine">A student team competing in STEM Racing. This site is not run by STEM Racing.</p>
   </div>
+  <p class="footer-mark" aria-hidden="true">Silver Arrows</p>
 </footer>
 
 <div class="lightbox" data-open="false" role="dialog" aria-modal="true" aria-label="Photo">

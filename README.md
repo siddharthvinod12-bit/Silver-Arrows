@@ -18,6 +18,10 @@ Every placeholder is in `[SQUARE BRACKETS]`. Search `index.html` for `[` to find
 - Compress with https://squoosh.app before uploading.
 - Update the `src` in `index.html` if you change file names.
 
+## Sponsor logos
+Add each logo in `index.html` as `<span class="logo-slot"><img src="images/sponsor-name.png" alt="Sponsor name"></span>`.
+With 4 or more logos the row scrolls by itself, with a pause button. Logos on white backgrounds blend in.
+
 ## Contact form
 1. Make a free form at https://formspree.io
 2. Copy the form ID (e.g. `xyzabcd`).
