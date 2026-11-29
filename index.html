@@ -51,11 +51,11 @@
       <img src="images/wordline-white.svg" alt="Silver Arrows" width="150" height="14" class="brand-word">
     </a>
     <nav id="menu" class="menu" aria-label="Main">
-      <a href="#team">Team</a>
-      <a href="#car">The car</a>
-      <a href="#season">Season</a>
-      <a href="#sponsors">Sponsors</a>
-      <a href="#contact">Contact</a>
+      <a href="#team"><span class="menu-num">01</span>Team</a>
+      <a href="#car"><span class="menu-num">02</span>The car</a>
+      <a href="#season"><span class="menu-num">03</span>Season</a>
+      <a href="#sponsors"><span class="menu-num">04</span>Sponsors</a>
+      <a href="#contact"><span class="menu-num">05</span>Contact</a>
       <a href="#sponsor-tiers" class="btn btn-light btn-sm menu-cta">Sponsor us</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
@@ -139,6 +139,17 @@
           <img src="images/sa-x-side.png" width="739" height="274" alt="Side view of the SA-X" loading="lazy">
         </picture>
       </div>
+      <dl class="spec-list reveal">
+        <div><dt>Car</dt><dd>SA-X</dd></div>
+        <div><dt>Race number</dt><dd>7</dd></div>
+        <div><dt>Drag force</dt><dd>0.33 N</dd></div>
+        <div><dt>Top speed</dt><dd>80 km/h</dd></div>
+        <div><dt>Power</dt><dd>Gas cartridge</dd></div>
+        <div><dt>Design and testing</dt><dd>CAD and CFD, with CAD support from bringCAD</dd></div>
+        <div><dt>Manufacturing</dt><dd>Machined parts, with support from Signatric</dd></div>
+        <div><dt>Built by</dt><dd>5 students, The International School @ ParkCity</dd></div>
+      </dl>
+
       <ol class="process">
         <li class="reveal" style="--d:0">
           <svg class="ic-lg"><use href="#i-design"/></svg>
@@ -168,12 +179,15 @@
 
       <div class="gallery">
         <button class="g-item g-wide reveal" data-caption="The SA-X in the studio">
+          <span class="g-cap">The SA-X in the studio, 2026</span>
           <picture><source type="image/webp" srcset="images/sa-x-studio.webp"><img src="images/sa-x-studio.jpg" width="1138" height="640" alt="The SA-X in a grey studio" loading="lazy"></picture>
         </button>
         <button class="g-item reveal" style="--d:1" data-caption="Front wing with partner logos">
+          <span class="g-cap">Front wing with partner logos, 2026</span>
           <picture><source type="image/webp" srcset="images/sa-x-wing.webp"><img src="images/sa-x-wing.jpg" width="1600" height="900" alt="Close-up of the front wing with partner logos" loading="lazy"></picture>
         </button>
         <button class="g-item reveal" style="--d:2" data-caption="Top view of the nose and front wing">
+          <span class="g-cap">Top view of the nose and front wing, 2026</span>
           <picture><source type="image/webp" srcset="images/sa-x-top.webp"><img src="images/sa-x-top.jpg" width="1600" height="900" alt="Top view of the SA-X nose and front wing" loading="lazy"></picture>
         </button>
         <figure class="g-rear reveal" style="--d:1">
@@ -210,15 +224,15 @@
       <ol class="timeline">
         <li class="reveal">
           <time datetime="2026-08-26">26–27 Aug 2026</time>
-          <div><h3>Central Regional Finals</h3><p>Monash University Malaysia. 240 students from 40 schools across Kuala Lumpur, Selangor and Putrajaya. Race debut of the SA-X.</p></div>
+          <div><p class="tl-tag">Race</p><h3>Central Regional Finals</h3><p>Monash University Malaysia. 240 students from 40 schools across Kuala Lumpur, Selangor and Putrajaya. Race debut of the SA-X.</p></div>
         </li>
         <li class="reveal" style="--d:1">
           <time datetime="2026-08-20">20 Aug 2026</time>
-          <div><h3>SA-X revealed</h3><p>Our first car, built for low drag and high speed.</p></div>
+          <div><p class="tl-tag">Car</p><h3>SA-X revealed</h3><p>Our first car, built for low drag and high speed.</p></div>
         </li>
         <li class="reveal" style="--d:2">
           <time datetime="2026-07-26">26 Jul 2026</time>
-          <div><h3>Partners announced</h3><p>Signatric, bringCAD, TR Colossum Motorsport and Tempest Racing join the team.</p></div>
+          <div><p class="tl-tag">Partners</p><h3>Partners announced</h3><p>Signatric, bringCAD, TR Colossum Motorsport and Tempest Racing join the team.</p></div>
         </li>
       </ol>
     </div>
@@ -236,20 +250,20 @@
 
     <div class="container">
       <div class="partners">
-        <div class="partner-row reveal">
+        <div class="partner-row tier-main reveal">
           <p class="partner-tier">Main sponsor</p>
           <ul>
             <li><span class="logo"><img src="images/sponsors/signatric.png" width="300" height="160" alt="Signatric" loading="lazy"></span><p>Funding and part manufacturing.</p></li>
           </ul>
         </div>
-        <div class="partner-row reveal">
+        <div class="partner-row tier-team reveal">
           <p class="partner-tier">Sponsors</p>
           <ul>
             <li><span class="logo"><img src="images/sponsors/bringcad.png" width="792" height="160" alt="bringCAD" loading="lazy"></span><p>Funding and CAD support.</p></li>
             <li><span class="logo"><img src="images/sponsors/colossum.png" width="333" height="160" alt="TR Colossum Motorsport" loading="lazy"></span><p>Funding and parts.</p></li>
           </ul>
         </div>
-        <div class="partner-row reveal">
+        <div class="partner-row tier-media reveal">
           <p class="partner-tier">Media partner</p>
           <ul>
             <li><span class="logo"><img src="images/sponsors/tempest.png" width="194" height="160" alt="Tempest Racing" loading="lazy"></span><p>Content and coverage.</p></li>
@@ -305,7 +319,7 @@
           <a href="#contact" class="btn btn-ghost" data-package="Gold (RM 5,000)">Choose Gold</a>
         </article>
       </div>
-      <div class="faq">
+      <div class="faq" id="faq">
         <h3 class="headline-sm reveal">Questions sponsors ask</h3>
         <div class="faq-list">
           <details class="reveal">
@@ -392,9 +406,15 @@
   <div class="stripes stripes-thin" aria-hidden="true"></div>
   <div class="container footer-inner">
     <img src="images/wordmark-white.svg" alt="Silver Arrows STEM Racing Team" width="902" height="129" class="footer-mark" loading="lazy">
+    <nav class="footer-cols" aria-label="Footer">
+      <div><p class="footer-h">Team</p><ul><li><a href="#about">Who we are</a></li><li><a href="#car">The SA-X</a></li><li><a href="#team">The team</a></li><li><a href="#season">Season 2026</a></li></ul></div>
+      <div><p class="footer-h">Sponsor</p><ul><li><a href="#sponsors">Partners</a></li><li><a href="#sponsor-tiers">Packages</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><p class="footer-h">Follow</p><ul><li><a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><p class="footer-h">Legal</p><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and conditions</a></li></ul></div>
+    </nav>
     <div class="footer-row">
       <p>© <span id="year">2026</span> Silver Arrows STEM Racing Team · The International School @ ParkCity, Kuala Lumpur</p>
-      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">Instagram</a></p>
+      <p><a href="#top">Back to top</a></p>
     </div>
     <p class="fine">A student team competing in STEM Racing Malaysia. This site is not run by STEM Racing.</p>
   </div>

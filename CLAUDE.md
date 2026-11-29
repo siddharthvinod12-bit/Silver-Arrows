@@ -72,6 +72,16 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - Research report: `reports/Silver Arrows website design research.md` (local only; `research_notes/` and `reports/` are git-excluded).
 - The user's anti "vibe-coded" rules (always): no purple gradients, pill buttons, fake reviews/metrics/counters, emoji icons, em dashes, over-the-top or cursor animations, or AI-slop photos/copy.
 
+## Research round 2 (F1 team and driver sites, Nov 2026)
+- Report: `reports/F1 team and driver website design.md` (local only).
+- Applied:
+  - one easing `cubic-bezier(.4,0,.2,1)`, headlines at -0.02em, a grey ramp
+  - an aligned spec list (key column), the "SA-X" ghost word positioned like the poster, and gallery captions "Title, year"
+  - timeline category tags, tiered partner logo sizes, a numbered mobile menu, and a 4-column footer
+  - a button wipe and hover effects on pointer devices only (no stuck hover on phones)
+- Not applied: the ghost race "7" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
+- Keep clear of Mercedes cues: no star, no teal, no AMG or Petronas wording.
+
 ## Status (update this)
 - The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.
