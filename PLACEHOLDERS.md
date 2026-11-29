@@ -24,7 +24,7 @@ All text lives in `index.html`. Search for the words in quotes to find them.
 ## Turn on when ready
 
 - [ ] **Contact form.** The form already has a hidden spam trap (`_gotcha`), which Formspree uses automatically.
-- [ ] **Contact form setup.** Make a free form at formspree.io. Then replace `YOUR_FORM_ID` in `index.html` with your ID. Until then, the form tells people to message the team on Instagram.
+- [x] **Contact form setup.** Done: Formspree form `mrpqvndo`. In Formspree, check the email that receives messages and turn on reCAPTCHA if spam appears.
 - [ ] **Email.** In the Contact section, find the comment that starts "Add the team email". Remove the comment marks and put in the real address.
 - [ ] **WhatsApp.** Find the comment that starts "Add WhatsApp". Remove the comment marks and put in the number.
 - [ ] **Sponsorship prospectus.** Upload the PDF as `docs/silver-arrows-sponsorship.pdf`. Then find `class="prospectus" hidden` and delete the word `hidden`.

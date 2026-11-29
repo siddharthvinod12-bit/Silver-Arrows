@@ -96,14 +96,21 @@
     var data = new FormData(form);
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (!res.ok) throw new Error(res.status);
+        if (!res.ok) {
+          // Show Formspree's own reason when it sends one (for example a blocked email address).
+          return res.json().then(function (body) {
+            var msg = body && body.errors && body.errors.length ? body.errors.map(function (x) { var f = x.field ? x.field.charAt(0).toUpperCase() + x.field.slice(1) + ' ' : ''; return f + x.message + '.'; }).join(' ') : '';
+            throw new Error(msg || String(res.status));
+          }, function () { throw new Error(String(res.status)); });
+        }
         form.reset();
         pkgField.value = ''; // hidden fields keep their value through reset()
         lastAuto = '';
         done.hidden = false;
       })
-      .catch(function () {
-        note.innerHTML = 'Could not send. Please message us on ' + INSTAGRAM + '.';
+      .catch(function (err) {
+        var reason = err && err.message && !/^\d+$/.test(err.message) ? err.message + ' ' : '';
+        note.innerHTML = 'Could not send. ' + reason.replace(/</g, '&lt;') + 'Please try again or message us on ' + INSTAGRAM + '.';
       })
       .then(function () {
         sendBtn.classList.remove('busy');

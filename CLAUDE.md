@@ -85,7 +85,8 @@ When something changes (a decision, a status, a filled-in detail), update this f
 ## Status (update this)
 - The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.
-- Open items are in `PLACEHOLDERS.md`: prices, Formspree ID, email/WhatsApp, team names, prospectus PDF, and higher-res renders and logos.
+- Contact form is live on Formspree `mrpqvndo` (own fetch code, no Formspree script, so no third-party load).
+- Open items are in `PLACEHOLDERS.md`: prices, email/WhatsApp, team names, prospectus PDF, and higher-res renders and logos.
 
 ## Working style (saves credits)
 - The user wants short, plain answers and low credit use.
