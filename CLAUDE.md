@@ -50,8 +50,7 @@ When something changes (a decision, a status, a filled-in placeholder), update t
 ## Status (update this)
 - PR #1 (website) is merged into `main`.
 - PR #2 (Claude skills and Apple design reference, `claude/add-claude-skills`) is open.
-- GitHub Pages was switched on, but the site returned 404 and no build had run yet.
-  If it is still 404, check that Settings → Actions → General allows actions.
+- GitHub Pages is live from `main`. Each push to `main` redeploys the site in about 1 minute.
 - Most placeholders are still unfilled. The list is in the PR #1 description.
 
 ## Working style (saves credits)
