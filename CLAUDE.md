@@ -55,6 +55,23 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - Icons are custom, built from triangle geometry (inline SVG sprite in `index.html`).
 - `images/og.jpg` is the share preview (1200×630). Regenerate it if the hero changes.
 
+## Council v3 (Nov 2026, after the user's anti "vibe-coded" rules)
+- Keep the Swiss-grid team identity. The ONE background is a faint dot grid in the hero only, alongside the existing arrowhead. Use at most 2 hazard bands.
+- Added:
+  - privacy, terms and 404 pages, and footer legal links
+  - an FAQ (`details`/`summary`) and a copy button on the contact handle
+  - package buttons that fill in the form (no modal)
+  - a Formspree `_gotcha` spam trap, a back-to-top button and a print stylesheet
+  - tiered partners (label on the left, greyscale logos), and corner brackets on the hero spec strip (from the getlayers Kimi template)
+- Skipped on purpose:
+  - Fake by nature: a cookie banner (the site sets no cookies), loading animations, and a password toggle (there are no passwords).
+  - Pointless on one page: site search, confirmation modals and a floating contact button.
+  - Breaks the brand: a dark mode toggle.
+  - Banned or gimmicks: a scroll progress bar, cursor effects, sounds and parallax.
+  - Needs analytics, which we don't run: UTM tracking.
+- Research report: `reports/Silver Arrows website design research.md` (local only; `research_notes/` and `reports/` are git-excluded).
+- The user's anti "vibe-coded" rules (always): no purple gradients, pill buttons, fake reviews/metrics/counters, emoji icons, em dashes, over-the-top or cursor animations, or AI-slop photos/copy.
+
 ## Status (update this)
 - The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.

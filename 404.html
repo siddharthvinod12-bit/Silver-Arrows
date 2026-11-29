@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | Silver Arrows STEM Racing Team</title>
+  <meta name="description" content="This page does not exist. Go back to the Silver Arrows STEM Racing Team home page.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <!-- Self-contained on purpose: GitHub Pages shows this file for any missing address,
+       at any folder depth, so it cannot rely on relative links to other files. -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex; flex-direction: column; min-height: 100vh;
+      background: radial-gradient(70% 60% at 70% 40%, #2c2f35 0%, #121316 45%, #000 80%);
+    }
+    .bar { height: 10px; background: repeating-linear-gradient(-45deg, #fff 0, #fff 8px, #000 8px, #000 16px); }
+    main { flex: 1; display: flex; align-items: center; padding: 48px 20px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; }
+    svg { width: 56px; height: auto; fill: #fff; margin-bottom: 32px; }
+    .label { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #a6a6a6; margin: 0 0 16px; }
+    h1 { margin: 0; font-size: 44px; font-size: clamp(2.4rem, 9vw, 5.5rem); font-weight: 800; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.01em; }
+    p.lead { margin: 20px 0 32px; max-width: 30em; font-size: 18px; line-height: 1.5; color: #d0d2d6; }
+    a.btn {
+      display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px;
+      background: #fff; color: #000; text-decoration: none;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    a.btn:hover { background: #d9dbdf; }
+    a.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="bar" aria-hidden="true"></div>
+  <main>
+    <div class="wrap">
+      <svg viewBox="0 0 857 777" aria-hidden="true" focusable="false"><path d="M370 57 300 432 187 630 0 752Z"/><path d="M440 0 857 777H10L200 652H682L446 240 382 325Z"/></svg>
+      <p class="label">Error 404</p>
+      <h1>Off track.</h1>
+      <p class="lead">This page does not exist. It may have moved, or the address may be wrong.</p>
+      <a class="btn" id="home" href="/Silver-Arrows/">Back to the home page</a>
+    </div>
+  </main>
+  <div class="bar" aria-hidden="true"></div>
+  <script>
+    // Works on github.io/Silver-Arrows/ now and on a custom domain later.
+    var path = location.pathname;
+    document.getElementById('home').href = path.indexOf('/Silver-Arrows/') === 0 ? '/Silver-Arrows/' : '/';
+  </script>
+</body>
+</html>

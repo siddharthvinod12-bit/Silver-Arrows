@@ -32,6 +32,7 @@
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 5l9 8 9-8"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
     <!-- Process icons: each built around a triangle -->
     <symbol id="i-design" viewBox="0 0 32 32"><path d="M16 4L28 24H4z"/><path d="M4 29h24M4 27v4M28 27v4"/></symbol>
@@ -67,6 +68,7 @@
 
   <!-- HERO -->
   <section id="top" class="hero dark">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
     <svg class="hero-arrow" viewBox="0 0 857 777" aria-hidden="true" focusable="false"><path d="M370 57 300 432 187 630 0 752Z"/><path d="M440 0 857 777H10L200 652H682L446 240 382 325Z"/></svg>
     <div class="container hero-title">
       <p class="label reveal">STEM Racing Team · Kuala Lumpur, Malaysia</p>
@@ -208,7 +210,7 @@
       <ol class="timeline">
         <li class="reveal">
           <time datetime="2026-08-26">26–27 Aug 2026</time>
-          <div><h3>Central Regional Finals</h3><p>STEM Racing Malaysia. Race debut of the SA-X.</p></div>
+          <div><h3>Central Regional Finals</h3><p>Monash University Malaysia. 240 students from 40 schools across Kuala Lumpur, Selangor and Putrajaya. Race debut of the SA-X.</p></div>
         </li>
         <li class="reveal" style="--d:1">
           <time datetime="2026-08-20">20 Aug 2026</time>
@@ -233,24 +235,27 @@
     </div>
 
     <div class="container">
-      <ul class="partners">
-        <li class="partner-main reveal">
-          <span class="logo"><img src="images/sponsors/signatric.png" width="300" height="160" alt="Signatric" loading="lazy"></span>
-          <div><p class="tag">Main sponsor</p><p>Funding and part manufacturing.</p></div>
-        </li>
-        <li class="reveal" style="--d:1">
-          <span class="logo"><img src="images/sponsors/bringcad.png" width="792" height="160" alt="bringCAD" loading="lazy"></span>
-          <div><p class="tag">Sponsor</p><p>Funding and CAD support.</p></div>
-        </li>
-        <li class="reveal" style="--d:2">
-          <span class="logo"><img src="images/sponsors/colossum.png" width="333" height="160" alt="TR Colossum Motorsport" loading="lazy"></span>
-          <div><p class="tag">Sponsor</p><p>Funding and parts.</p></div>
-        </li>
-        <li class="reveal" style="--d:3">
-          <span class="logo"><img src="images/sponsors/tempest.png" width="194" height="160" alt="Tempest Racing" loading="lazy"></span>
-          <div><p class="tag">Media partner</p><p>Content and coverage.</p></div>
-        </li>
-      </ul>
+      <div class="partners">
+        <div class="partner-row reveal">
+          <p class="partner-tier">Main sponsor</p>
+          <ul>
+            <li><span class="logo"><img src="images/sponsors/signatric.png" width="300" height="160" alt="Signatric" loading="lazy"></span><p>Funding and part manufacturing.</p></li>
+          </ul>
+        </div>
+        <div class="partner-row reveal">
+          <p class="partner-tier">Sponsors</p>
+          <ul>
+            <li><span class="logo"><img src="images/sponsors/bringcad.png" width="792" height="160" alt="bringCAD" loading="lazy"></span><p>Funding and CAD support.</p></li>
+            <li><span class="logo"><img src="images/sponsors/colossum.png" width="333" height="160" alt="TR Colossum Motorsport" loading="lazy"></span><p>Funding and parts.</p></li>
+          </ul>
+        </div>
+        <div class="partner-row reveal">
+          <p class="partner-tier">Media partner</p>
+          <ul>
+            <li><span class="logo"><img src="images/sponsors/tempest.png" width="194" height="160" alt="Tempest Racing" loading="lazy"></span><p>Content and coverage.</p></li>
+          </ul>
+        </div>
+      </div>
 
       <div class="exposure reveal">
         <h3>Where your brand races</h3>
@@ -272,7 +277,7 @@
             <li><svg class="ic-sm"><use href="#i-check"/></svg>Logo on this website</li>
             <li><svg class="ic-sm"><use href="#i-check"/></svg>1 thank-you post on Instagram</li>
           </ul>
-          <a href="#contact" class="btn btn-ghost">Choose Bronze</a>
+          <a href="#contact" class="btn btn-ghost" data-package="Bronze (RM 1,000)">Choose Bronze</a>
         </article>
         <article class="tier tier-silver tier-pick reveal" style="--d:1">
           <p class="pick">Most popular</p>
@@ -285,7 +290,7 @@
             <li><svg class="ic-sm"><use href="#i-check"/></svg>Logo and link on this website</li>
             <li><svg class="ic-sm"><use href="#i-check"/></svg>3 Instagram posts</li>
           </ul>
-          <a href="#contact" class="btn btn-light">Choose Silver</a>
+          <a href="#contact" class="btn btn-light" data-package="Silver (RM 2,500)">Choose Silver</a>
         </article>
         <article class="tier tier-gold reveal" style="--d:2">
           <p class="tier-name">Gold</p>
@@ -297,9 +302,35 @@
             <li><svg class="ic-sm"><use href="#i-check"/></svg>Top logo and link on this website</li>
             <li><svg class="ic-sm"><use href="#i-check"/></svg>6 Instagram posts and 1 feature</li>
           </ul>
-          <a href="#contact" class="btn btn-ghost">Choose Gold</a>
+          <a href="#contact" class="btn btn-ghost" data-package="Gold (RM 5,000)">Choose Gold</a>
         </article>
       </div>
+      <div class="faq">
+        <h3 class="headline-sm reveal">Questions sponsors ask</h3>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>What is STEM Racing?</summary>
+            <p>A global engineering competition for schools. Teams design, make and race miniature cars powered by gas cartridges. Judges also score each team's engineering, brand, business plan and presentation.</p>
+          </details>
+          <details class="reveal">
+            <summary>What does our money pay for?</summary>
+            <p>Materials, machining, travel and competition fees for the SA-X and the team.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can we sponsor with services or parts instead of money?</summary>
+            <p>Yes. Signatric supports us with part manufacturing and bringCAD with CAD support. Tell us what your company can offer and we will suggest a fair package.</p>
+          </details>
+          <details class="reveal">
+            <summary>Where will our logo appear?</summary>
+            <p>It depends on the package: on the car, team uniforms, the pit display, this website and our Instagram. We send you photos once your logo is on the car.</p>
+          </details>
+          <details class="reveal">
+            <summary>How do we get started?</summary>
+            <p>Choose a package and send us a message using the form below. We will reply, confirm the details with you and agree the next steps.</p>
+          </details>
+        </div>
+      </div>
+
       <!-- Prospectus: upload the PDF to docs/ with this exact name, then delete the word "hidden" below. -->
       <p class="prospectus" hidden>
         <a href="docs/silver-arrows-sponsorship.pdf" class="btn btn-ghost" download><svg class="ic"><use href="#i-download"/></svg> Download sponsorship prospectus</a>
@@ -320,11 +351,13 @@
           <li>
             <svg class="ic"><use href="#i-insta"/></svg>
             <div><span class="tag">Instagram</span><a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">@silverarrows_srt</a></div>
+            <button type="button" class="copy-btn" data-copy="@silverarrows_srt" aria-label="Copy Instagram handle">Copy</button>
           </li>
           <!-- Add the team email: remove the comment marks around this block and change the address.
           <li>
             <svg class="ic"><use href="#i-mail"/></svg>
             <div><span class="tag">Email</span><a href="mailto:team@example.com">team@example.com</a></div>
+            <button type="button" class="copy-btn" data-copy="team@example.com" aria-label="Copy email address">Copy</button>
           </li>
           -->
           <!-- Add WhatsApp: remove the comment marks and put the number in digits only, e.g. 60123456789.
@@ -340,6 +373,8 @@
         <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
         <div class="field"><label for="f-company">Company</label><input id="f-company" type="text" name="company" autocomplete="organization"></div>
+        <input type="hidden" name="package" id="f-package" value="">
+        <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" required></textarea></div>
         <button type="submit" class="btn btn-dark btn-block"><span class="btn-label">Send message</span> <svg class="ic"><use href="#i-arrow"/></svg></button>
         <p class="form-note" role="status" aria-live="polite"></p>
@@ -359,11 +394,13 @@
     <img src="images/wordmark-white.svg" alt="Silver Arrows STEM Racing Team" width="902" height="129" class="footer-mark" loading="lazy">
     <div class="footer-row">
       <p>© <span id="year">2026</span> Silver Arrows STEM Racing Team · The International School @ ParkCity, Kuala Lumpur</p>
-      <p><a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">Instagram</a> · <a href="#top">Back to top</a></p>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
     <p class="fine">A student team competing in STEM Racing Malaysia. This site is not run by STEM Racing.</p>
   </div>
 </footer>
+
+<a href="#top" class="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></a>
 
 <div class="lightbox" data-open="false" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="lightbox-close" aria-label="Close photo"><svg class="ic"><use href="#i-close"/></svg></button>

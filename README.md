@@ -9,6 +9,8 @@ Open **`PLACEHOLDERS.md`**. It lists every piece of sample text and every settin
 
 ## Files
 - `index.html`: all the text and sections.
+- `privacy.html` and `terms.html`: the legal pages, linked from the footer. Update the "Last updated" date when you change them.
+- `404.html`: the "Off track" page that GitHub Pages shows for any wrong address. It is self-contained on purpose (no links to other files).
 - `css/style.css`: the design. The colours are at the top, in `:root`.
 - `js/main.js`: the mobile menu, scroll fade-ins, photo viewer and contact form.
 - `fonts/archivo-var.woff2`: the Archivo font, self-hosted under the SIL Open Font License (`fonts/OFL.txt`).
@@ -33,3 +35,11 @@ Keep the same file names and roughly the same shape, and the layout stays the sa
 3. Make sure the menu opens and closes, and the photo viewer opens and closes.
 4. Submit the contact form empty: you should see an error message.
 5. Turn on "Reduce motion" in your phone settings: everything should still show.
+
+## Connecting a custom domain (for example silverarrows.my)
+1. Buy the domain from a registrar. For `.my` domains, use a MYNIC-accredited registrar.
+2. In the registrar's DNS settings, add a `CNAME` record for `www` that points to `siddharthvinod12-bit.github.io`.
+3. For the bare domain (no www), add four `A` records pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`.
+4. On GitHub, open the repo's Settings, then Pages. Under "Custom domain", type the domain (for example `www.silverarrows.my`), click Save, and wait for the DNS check to pass.
+5. Tick "Enforce HTTPS". It can take up to a day to become available.
+6. Update the full addresses in `index.html` (`og:url` and `og:image`) to the new domain.

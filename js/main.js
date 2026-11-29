@@ -1,4 +1,4 @@
-// Silver Arrows — menu, scroll reveal, photo viewer, prospectus check, contact form.
+// Silver Arrows: menu, scroll reveal, photo viewer, prospectus check, contact form.
 // Plain ES5 so it runs on old iPads and phones too.
 (function () {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,6 +103,70 @@
       });
   });
   form.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); });
+
+  /* ---------- Package buttons fill in the form (no pop-up) ---------- */
+  var pkgField = document.getElementById('f-package');
+  var msgField = document.getElementById('f-message');
+  var lastAuto = '';
+  each(document.querySelectorAll('[data-package]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var pkg = btn.getAttribute('data-package');
+      pkgField.value = pkg;
+      var text = 'Hi Silver Arrows, we are interested in the ' + pkg + ' package. Please send us the details.';
+      if (!msgField.value || msgField.value === lastAuto) { msgField.value = text; lastAuto = text; }
+    });
+  });
+
+  /* ---------- Copy to clipboard (with a fallback for older phones) ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  each(document.querySelectorAll('.copy-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      function done(ok) {
+        btn.textContent = ok ? 'Copied' : 'Press and hold to copy';
+        btn.classList.toggle('done', ok);
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  });
+
+  /* ---------- Back to top: shows after one screen of scrolling ---------- */
+  var toTop = document.querySelector('.to-top');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      toTop.classList.toggle('show', window.pageYOffset > window.innerHeight);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Printing: open every FAQ answer, then restore ---------- */
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    each(document.querySelectorAll('.faq details:not([open])'), function (d) { d.setAttribute('open', ''); openedForPrint.push(d); });
+  });
+  window.addEventListener('afterprint', function () {
+    each(openedForPrint, function (d) { d.removeAttribute('open'); });
+    openedForPrint = [];
+  });
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

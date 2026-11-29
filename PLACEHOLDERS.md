@@ -13,9 +13,16 @@ All text lives in `index.html`. Search for the words in quotes to find them.
 - [ ] **Regional Finals result.** It currently says "Race debut of the SA-X". Add the placing, for example "3rd overall".
 - [ ] **Reply promise.** The contact section says "we will reply within two school days". Change it or remove it.
 
+## New: FAQ and legal pages
+- [ ] **FAQ answers** (Sponsors section, "Questions sponsors ask"). Check each answer is true for the team. In particular, check "We send you photos once your logo is on the car" and "we will suggest a fair package" for services or parts.
+- [ ] **Privacy policy** (`privacy.html`) and **Terms** (`terms.html`). These are written in plain English to match what the site really does: no cookies, no analytics, the form goes through Formspree, and GitHub hosts the site. Ask a teacher, a parent or the school to read both before launch. If you add analytics or anything else that collects data, update the privacy policy first.
+- [ ] **"Last updated" dates** on both legal pages. Change the date whenever you edit them.
+- [ ] **Students' privacy promise.** The privacy page says the site never shows students' full names or photos without their permission and their parents'. Keep to this when you add team names.
+
 ## Turn on when ready
 
-- [ ] **Contact form.** Make a free form at formspree.io. Then replace `YOUR_FORM_ID` in `index.html` with your ID. Until then, the form tells people to message the team on Instagram.
+- [ ] **Contact form.** The form already has a hidden spam trap (`_gotcha`), which Formspree uses automatically.
+- [ ] **Contact form setup.** Make a free form at formspree.io. Then replace `YOUR_FORM_ID` in `index.html` with your ID. Until then, the form tells people to message the team on Instagram.
 - [ ] **Email.** In the Contact section, find the comment that starts "Add the team email". Remove the comment marks and put in the real address.
 - [ ] **WhatsApp.** Find the comment that starts "Add WhatsApp". Remove the comment marks and put in the number.
 - [ ] **Sponsorship prospectus.** Upload the PDF as `docs/silver-arrows-sponsorship.pdf`. Then find `class="prospectus" hidden` and delete the word `hidden`.
@@ -37,3 +44,11 @@ All text lives in `index.html`. Search for the words in quotes to find them.
 ## Not shown on purpose
 
 - **Reach numbers** (followers, views, event visitors). Made-up numbers would mislead sponsors. Add real numbers when you have them, and ask Claude to add a small stats row.
+
+## Before launch (your own launch rules)
+- [ ] **Custom domain.** Buy one, connect it, and turn on HTTPS. The steps are in `README.md`.
+- [ ] **Favicon.** Done (`images/favicon.svg` and `images/apple-touch-icon.png`).
+- [ ] **No "made with AI" tag.** Done; there isn't one on any page.
+- [ ] **Privacy and terms pages.** Done, but get them checked (see above).
+- [ ] **Custom 404 page.** Done (`404.html`).
+- [ ] **Test on a real iPhone and a real Android phone** after it goes live.
