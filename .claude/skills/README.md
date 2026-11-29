@@ -10,6 +10,7 @@ Claude Code loads these automatically in any session opened on this repo. Each f
 | `archify` | [tt-a1i/archify](https://github.com/tt-a1i/archify) | `8509a3d` | Apache-2.0 / MIT | Interactive architecture and workflow diagrams |
 | `planning-with-files` | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | `7673790` | MIT | Plans kept in task_plan.md for long tasks |
 | `img2threejs` | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | `0c0c49b` | Apache-2.0 | Turning a photo (e.g. the car) into a 3D Three.js model |
+| `ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `968fb31` | MIT | Design system search: styles, palettes, fonts, UX checklists |
 | `ux-motion` | supplied by the team | — | — | 20 animation and UX rules with exact timings |
 | `distilly` | [titanwings/distilly](https://github.com/titanwings/distilly) | `0afc45c` | MIT | Owner / person profiles for agents |
 
