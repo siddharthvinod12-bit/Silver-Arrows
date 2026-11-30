@@ -88,6 +88,20 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - Not applied: the ghost race "7" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
 - Keep clear of Mercedes cues: no star, no teal, no AMG or Petronas wording.
 
+## Research round 3 (Mercedes team and drivers, top teams and drivers, 30 Nov 2026)
+- Report: `reports/F1 team driver website design 2.md` (local only).
+- Applied:
+  - one shared key column (`--key`: 200px, 240px at 1200px and wider) for the specs, partner tiers and timeline dates
+  - two-tone headlines (second line weight 400, silver)
+  - the latest timeline event inverted, and dates shown as "26–27 August" (the year sits in the section label)
+  - the "Email us" link pre-fills the subject "Sponsorship enquiry"
+- Needs the user's OK first:
+  - a sponsor credit row in the footer of every page
+  - a ghost "7" behind the hero car (also needs the race number confirmed)
+  - a header that hides on scroll
+  - moving the car or the buttons so the stats show on the first phone screen
+- Needs facts from the team: "Since YEAR" and a website link for each partner, and one real quote from a named member.
+
 ## UX rules applied (Nov 2026, from the user's pasted tips)
 - Dark sections use near-black `#0e0f10` and soft white `#f0f0f0`, not pure `#000`/`#fff`, so text does not glow. Cards are one step lighter.
 - Package bars are monochrome: grey, silver, white. No bronze or gold colours.
