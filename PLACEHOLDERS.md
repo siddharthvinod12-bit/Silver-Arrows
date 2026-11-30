@@ -14,6 +14,8 @@ All text lives in `index.html`. Search for the words in quotes to find them.
 - [ ] **"Recommended" label** on the Silver package. It is a suggestion, not a sales claim. Remove it if the team prefers.
 - [ ] **Regional Finals result.** It currently says "Race debut of the SA-X". Add the placing, for example "3rd overall".
 - [ ] **Reply promise.** The contact section says "we will reply within two school days". Change it or remove it.
+- [ ] **"What happens next" steps** (Contact section). Check the team really works this way: message, reply with details, agree the package in writing, logo on the car and photos sent.
+- [ ] **"Parts or services instead of money"** option in the form's Package list. Remove it if the team only takes money.
 
 ## New: FAQ and legal pages
 - [ ] **FAQ answers** (Sponsors section, "Questions sponsors ask"). Check each answer is true for the team. In particular, check "We send you photos once your logo is on the car" and "we will suggest a fair package" for services or parts.

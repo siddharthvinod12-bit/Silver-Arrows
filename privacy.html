@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy Policy | Silver Arrows STEM Racing Team</title>
   <meta name="description" content="How the Silver Arrows STEM Racing Team website handles your personal data. No cookies, no tracking.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0e0f10">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,6 +80,16 @@
     <p class="fine">A student team competing in STEM Racing Malaysia. This site is not run by STEM Racing.</p>
   </div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Coming from our home page? "Back to site" returns to the exact spot the visitor left.
+  (function () {
+    var back = document.querySelector('.doc-nav-link');
+    var ref = document.referrer;
+    if (back && location.origin && ref.indexOf(location.origin + '/') === 0 && /\/(index\.html)?(\?.*)?$/.test(ref) && history.length > 1) {
+      back.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+    }
+  })();
+</script>
 </body>
 </html>

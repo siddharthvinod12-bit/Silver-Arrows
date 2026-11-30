@@ -22,6 +22,13 @@
     var el = e.target;
     while (el && el !== menu) { if (el.tagName === 'A') { setMenu(false); return; } el = el.parentNode; }
   });
+  // The open menu dims the page. A tap on the dimmed page only closes the menu.
+  var nav = document.querySelector('.nav');
+  document.addEventListener('click', function (e) {
+    if (!menu.classList.contains('open') || menu.contains(e.target) || menuBtn.contains(e.target)) return;
+    setMenu(false);
+    if (!nav.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   /* ---------- Scroll reveal ---------- */
   var reveals = document.querySelectorAll('.reveal');
@@ -73,26 +80,68 @@
   var done = form.querySelector('.form-done');
   var INSTAGRAM = '<a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">Instagram @silverarrows_srt</a>';
 
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var sending = false;           // stops a double tap from sending twice
+  var waitingForNetwork = false; // message kept while offline, sent when back online
+  var fixNote = false;
+
+  // Each error says how to fix it, not just that something is wrong.
+  function fieldProblem(el) {
+    var v = el.value.replace(/^\s+|\s+$/g, '');
+    if (el.id === 'f-name') return v ? '' : 'Enter your name.';
+    if (el.id === 'f-email') {
+      if (!v) return 'Enter your email address, so we can reply.';
+      return EMAIL_RE.test(v) ? '' : 'Enter a valid email, like name@company.com.';
+    }
+    if (el.id === 'f-message') return v ? '' : 'Write a short message, for example which package interests you.';
+    return '';
+  }
+  function showProblem(el, msg) {
+    var err = document.getElementById(el.id + '-err');
+    if (err) err.textContent = msg;
+    el.classList.toggle('bad', !!msg);
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     var bad = [];
-    each(form.querySelectorAll('input, textarea'), function (el) {
-      el.classList.remove('bad');
-      if (el.willValidate && !el.checkValidity()) bad.push(el);
+    each(form.querySelectorAll('[required]'), function (el) {
+      var msg = fieldProblem(el);
+      showProblem(el, msg);
+      if (msg) bad.push(el);
     });
     if (bad.length) {
-      each(bad, function (el) { el.classList.add('bad'); });
       bad[0].focus();
-      note.textContent = 'Please add your name, a valid email and a message.';
+      note.textContent = bad.length === 1 ? 'Fix the field marked above to send your message.' : 'Fix the ' + bad.length + ' fields marked above to send your message.';
+      fixNote = true;
       return;
     }
     if (form.getAttribute('action').indexOf('YOUR_FORM_ID') !== -1) {
       note.innerHTML = 'The form is not switched on yet. Please message us on ' + INSTAGRAM + '.';
       return;
     }
+    send();
+  });
+
+  function waitForNetwork() {
+    waitingForNetwork = true;
+    note.textContent = 'You are offline. Your message is safe here and will send as soon as you are back online.';
+  }
+  window.addEventListener('online', function () { if (waitingForNetwork && !sending) send(); });
+
+  function send() {
+    if (navigator.onLine === false) { waitForNetwork(); return; }
+    waitingForNetwork = false;
+    fixNote = false;
+    sending = true;
     sendBtn.classList.add('busy');
+    sendBtn.setAttribute('aria-busy', 'true');
     label.textContent = 'Sending…';
     note.textContent = '';
+    // On a slow connection, say so instead of leaving people guessing.
+    var slow = setTimeout(function () { note.textContent = 'Still sending. Your connection seems slow, please wait.'; }, 8000);
     var data = new FormData(form);
     fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (res) {
@@ -104,33 +153,73 @@
           }, function () { throw new Error(String(res.status)); });
         }
         form.reset();
-        pkgField.value = ''; // hidden fields keep their value through reset()
         lastAuto = '';
+        syncPackage();
+        note.textContent = '';
         done.hidden = false;
       })
       .catch(function (err) {
-        var reason = err && err.message && !/^\d+$/.test(err.message) ? err.message + ' ' : '';
-        note.innerHTML = 'Could not send. ' + reason.replace(/</g, '&lt;') + 'Please try again or message us on ' + INSTAGRAM + '.';
+        if (navigator.onLine === false) { waitForNetwork(); return; }
+        var reason = err && err.message && !/^\d+$/.test(err.message) && err.name !== 'TypeError' ? err.message + ' ' : '';
+        note.innerHTML = 'Could not send. ' + reason.replace(/</g, '&lt;') + 'Your message is still here. Press Send again, or message us on ' + INSTAGRAM + '.';
       })
       .then(function () {
+        clearTimeout(slow);
+        sending = false;
         sendBtn.classList.remove('busy');
+        sendBtn.removeAttribute('aria-busy');
         label.textContent = 'Send message';
       });
+  }
+
+  form.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.classList && el.classList.contains('bad')) showProblem(el, '');
+    if (fixNote && !form.querySelector('.bad')) { note.textContent = ''; fixNote = false; }
   });
-  form.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); });
+  // Check a filled-in field when the visitor leaves it, e.g. a mistyped email.
+  form.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (el.hasAttribute && el.hasAttribute('required') && el.value) showProblem(el, fieldProblem(el));
+  });
 
   /* ---------- Package buttons fill in the form (no pop-up) ---------- */
   var pkgField = document.getElementById('f-package');
   var msgField = document.getElementById('f-message');
+  var pkgButtons = document.querySelectorAll('[data-package]');
   var lastAuto = '';
-  each(document.querySelectorAll('[data-package]'), function (btn) {
-    btn.addEventListener('click', function () {
+  function autoText(pkg) {
+    if (!pkg) return '';
+    if (pkg === 'Parts or services') return 'Hi Silver Arrows, we would like to support the team with parts or services. Please tell us what you need.';
+    return 'Hi Silver Arrows, we are interested in the ' + pkg + ' package. Please send us the details.';
+  }
+  // The chosen package gets a white border on its card and a check mark on its button.
+  function syncPackage() {
+    each(pkgButtons, function (btn) {
       var pkg = btn.getAttribute('data-package');
-      pkgField.value = pkg;
-      var text = 'Hi Silver Arrows, we are interested in the ' + pkg + ' package. Please send us the details.';
-      if (!msgField.value || msgField.value === lastAuto) { msgField.value = text; lastAuto = text; }
+      var on = pkg === pkgField.value;
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+      btn.parentNode.classList.toggle('is-chosen', on);
+      btn.innerHTML = on
+        ? '<svg class="ic" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"/></svg>Selected<span class="sr-only">: ' + pkg.split(' (')[0] + ' package</span>'
+        : btn.getAttribute('data-label');
+    });
+  }
+  function useAutoText(pkg) {
+    if (!msgField.value || msgField.value === lastAuto) {
+      lastAuto = autoText(pkg);
+      msgField.value = lastAuto;
+      if (lastAuto) showProblem(msgField, '');
+    }
+  }
+  each(pkgButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      pkgField.value = btn.getAttribute('data-package');
+      syncPackage();
+      useAutoText(pkgField.value);
     });
   });
+  pkgField.addEventListener('change', function () { syncPackage(); useAutoText(pkgField.value); });
 
   /* ---------- Copy to clipboard (with a fallback for older phones) ---------- */
   var srStatus = document.getElementById('sr-status');

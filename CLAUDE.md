@@ -42,7 +42,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
 
 ## Design decisions (council verdict v2, Nov 2026)
 - Style: the team's own Instagram identity, built on a Swiss grid.
-  - Black, white and silver only. Sharp corners.
+  - Black (near-black, see UX rules below), white and silver only. Sharp corners.
   - Headlines in extended uppercase. Numbers in condensed.
   - Left-aligned layout with hairline rules.
 - Background motifs: a giant faint arrowhead (hero only) and the black/white hazard-stripe bands. Nothing else.
@@ -81,6 +81,20 @@ When something changes (a decision, a status, a filled-in detail), update this f
   - a button wipe and hover effects on pointer devices only (no stuck hover on phones)
 - Not applied: the ghost race "7" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
 - Keep clear of Mercedes cues: no star, no teal, no AMG or Petronas wording.
+
+## UX rules applied (Nov 2026, from the user's pasted tips)
+- Dark sections use near-black `#0e0f10` and soft white `#f0f0f0`, not pure `#000`/`#fff`, so text does not glow. Cards are one step lighter.
+- Package bars are monochrome: grey, silver, white. No bronze or gold colours.
+- "Sponsor us" stays top right on every screen size. Under 360px it moves into the menu.
+- Form:
+  - labels sit above inputs
+  - each error says how to fix it
+  - a visible Package select stays in sync with the cards (check mark plus border when chosen)
+  - a double tap cannot send twice
+  - a slow connection shows a note
+  - when offline, the message is kept and sent once the connection is back
+- The open mobile menu dims the page, and a tap outside closes it.
+- "Back to site" on the legal pages goes back in history, so the visitor returns to the same scroll position.
 
 ## Status (update this)
 - The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.

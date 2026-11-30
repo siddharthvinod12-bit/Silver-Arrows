@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Silver Arrows | STEM Racing Team, Kuala Lumpur</title>
   <meta name="description" content="Silver Arrows is a STEM Racing team of five students from The International School @ ParkCity, Kuala Lumpur. Meet the SA-X and become a sponsor.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#0e0f10">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -59,6 +59,7 @@
       <a href="#contact"><span class="menu-num">06</span>Contact</a>
       <a href="#sponsor-tiers" class="btn btn-light btn-sm menu-cta">Sponsor us</a>
     </nav>
+    <a href="#sponsor-tiers" class="btn btn-light btn-sm nav-cta">Sponsor us</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
       <svg class="ic"><use href="#i-menu" xlink:href="#i-menu"/></svg>
     </button>
@@ -72,7 +73,7 @@
     <div class="hero-grid-bg" aria-hidden="true"></div>
     <svg class="hero-arrow" viewBox="0 0 857 777" aria-hidden="true" focusable="false"><path d="M370 57 300 432 187 630 0 752Z"/><path d="M440 0 857 777H10L200 652H682L446 240 382 325Z"/></svg>
     <div class="container hero-title">
-      <p class="label reveal">STEM Racing Team · Kuala Lumpur, Malaysia</p>
+      <p class="label reveal">STEM Racing Team · <span class="nowrap">Kuala Lumpur, Malaysia</span></p>
       <h1 class="display reveal" style="--d:1">Greatness<br>engineered.</h1>
     </div>
     <div class="container hero-grid">
@@ -382,16 +383,33 @@
           </li>
           -->
         </ul>
+        <div class="next-steps reveal">
+          <h3>What happens next</h3>
+          <ol>
+            <li>You send us a message.</li>
+            <li>We reply with our sponsorship details.</li>
+            <li>We agree your package in writing.</li>
+            <li>Your logo goes on the car, and we send you photos.</li>
+          </ol>
+        </div>
       </div>
       <!-- Formspree form mrpqvndo. Messages go to the team inbox set up on formspree.io. -->
       <form class="form reveal" action="https://formspree.io/f/mrpqvndo" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New message from the Silver Arrows website">
-        <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" required autocomplete="name"></div>
-        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
-        <div class="field"><label for="f-company">Company</label><input id="f-company" type="text" name="company" autocomplete="organization"></div>
-        <input type="hidden" name="package" id="f-package" value="">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" required autocomplete="name" aria-describedby="f-name-err"><p class="field-error" id="f-name-err"></p></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="f-email-err"><p class="field-error" id="f-email-err"></p></div>
+        <div class="field"><label for="f-company">Company <span class="opt">(optional)</span></label><input id="f-company" type="text" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="f-package">Package <span class="opt">(optional)</span></label>
+          <select id="f-package" name="package">
+            <option value="">Not sure yet</option>
+            <option value="Bronze (RM 1,000)">Bronze, RM 1,000</option>
+            <option value="Silver (RM 2,500)">Silver, RM 2,500</option>
+            <option value="Gold (RM 5,000)">Gold, RM 5,000</option>
+            <option value="Parts or services">Parts or services instead of money</option>
+          </select>
+        </div>
         <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" required></textarea></div>
+        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" required aria-describedby="f-message-err"></textarea><p class="field-error" id="f-message-err"></p></div>
         <button type="submit" class="btn btn-dark btn-block"><span class="btn-label">Send message</span> <svg class="ic"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></button>
         <p class="form-note" role="status" aria-live="polite"></p>
         <div class="form-done" hidden>
