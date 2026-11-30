@@ -12,7 +12,9 @@ When something changes (a decision, a status, a filled-in detail), update this f
 
 ## Real facts (from the team's Instagram)
 - Slogan: "Greatness Engineered". Logo: a split arrowhead that stands for speed and aerodynamics.
-- Car: SA-X, glossy black, race number 7, drag force 0.33 N, top speed 80 km/h.
+- Car: SA-X, glossy black, race number 7, drag force 0.33 N (including all variables), weight 64 g, best lap time 1.371 s, top speed 80 km/h.
+- Contact: silverarrows.contact@gmail.com (from the team, 30 Nov 2026). Do not use the other address the team mentioned (silverarrows.srt@gmail.com).
+- Results: not known yet.
 - Partners:
   - Signatric: main sponsor, funding and part manufacturing.
   - bringCAD: funding and CAD support.
@@ -26,7 +28,11 @@ When something changes (a decision, a status, a filled-in detail), update this f
 ## Hard rules
 - Never use "F1", "Formula 1" or "Formula One" in the site name, URL, title or handles. Competition rules ban it.
 - Never use the official STEM Racing logo as site branding.
-- No `[BRACKETS]` on the site. The user chose realistic sample text instead. Every sample item is listed in `PLACEHOLDERS.md`; keep that list current.
+- Only confirmed facts go on the site. The user set this rule on 30 Nov 2026, replacing the earlier "realistic sample text" choice.
+  - No sample text, and no invented prices, roles, goals, promises, processes or results.
+  - Anything unknown stays off the site and goes in `PLACEHOLDERS.md` as a question for the team captain.
+  - Ask before adding anything extra.
+- No `[BRACKETS]` on the site.
 - Never invent results, reach numbers or people's names. Leave them out and list them in `PLACEHOLDERS.md`.
 - Keep text short and plain.
 
@@ -89,7 +95,6 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - Form:
   - labels sit above inputs
   - each error says how to fix it
-  - a visible Package select stays in sync with the cards (check mark plus border when chosen)
   - a double tap cannot send twice
   - a slow connection shows a note
   - when offline, the message is kept and sent once the connection is back
@@ -100,7 +105,9 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.
 - Contact form is live on Formspree `mrpqvndo` (own fetch code, no Formspree script, so no third-party load).
-- Open items are in `PLACEHOLDERS.md`: prices, email/WhatsApp, team names, prospectus PDF, and higher-res renders and logos.
+- Taken off on 30 Nov 2026 because the team had not confirmed them: the package prices and cards, the Team section and its roles, the season goals, the process steps, the FAQ, the reply promise and the "what happens next" steps.
+  - Their CSS is kept ready for when the team confirms the details.
+- Open questions for the team are in `PLACEHOLDERS.md`.
 
 ## Working style (saves credits)
 - The user wants short, plain answers and low credit use.

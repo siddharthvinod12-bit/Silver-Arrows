@@ -93,7 +93,7 @@
       if (!v) return 'Enter your email address, so we can reply.';
       return EMAIL_RE.test(v) ? '' : 'Enter a valid email, like name@company.com.';
     }
-    if (el.id === 'f-message') return v ? '' : 'Write a short message, for example which package interests you.';
+    if (el.id === 'f-message') return v ? '' : 'Write a short message, so we know how we can help.';
     return '';
   }
   function showProblem(el, msg) {
@@ -153,8 +153,6 @@
           }, function () { throw new Error(String(res.status)); });
         }
         form.reset();
-        lastAuto = '';
-        syncPackage();
         note.textContent = '';
         done.hidden = false;
       })
@@ -182,44 +180,6 @@
     var el = e.target;
     if (el.hasAttribute && el.hasAttribute('required') && el.value) showProblem(el, fieldProblem(el));
   });
-
-  /* ---------- Package buttons fill in the form (no pop-up) ---------- */
-  var pkgField = document.getElementById('f-package');
-  var msgField = document.getElementById('f-message');
-  var pkgButtons = document.querySelectorAll('[data-package]');
-  var lastAuto = '';
-  function autoText(pkg) {
-    if (!pkg) return '';
-    if (pkg === 'Parts or services') return 'Hi Silver Arrows, we would like to support the team with parts or services. Please tell us what you need.';
-    return 'Hi Silver Arrows, we are interested in the ' + pkg + ' package. Please send us the details.';
-  }
-  // The chosen package gets a white border on its card and a check mark on its button.
-  function syncPackage() {
-    each(pkgButtons, function (btn) {
-      var pkg = btn.getAttribute('data-package');
-      var on = pkg === pkgField.value;
-      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
-      btn.parentNode.classList.toggle('is-chosen', on);
-      btn.innerHTML = on
-        ? '<svg class="ic" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"/></svg>Selected<span class="sr-only">: ' + pkg.split(' (')[0] + ' package</span>'
-        : btn.getAttribute('data-label');
-    });
-  }
-  function useAutoText(pkg) {
-    if (!msgField.value || msgField.value === lastAuto) {
-      lastAuto = autoText(pkg);
-      msgField.value = lastAuto;
-      if (lastAuto) showProblem(msgField, '');
-    }
-  }
-  each(pkgButtons, function (btn) {
-    btn.addEventListener('click', function () {
-      pkgField.value = btn.getAttribute('data-package');
-      syncPackage();
-      useAutoText(pkgField.value);
-    });
-  });
-  pkgField.addEventListener('change', function () { syncPackage(); useAutoText(pkgField.value); });
 
   /* ---------- Copy to clipboard (with a fallback for older phones) ---------- */
   var srStatus = document.getElementById('sr-status');
