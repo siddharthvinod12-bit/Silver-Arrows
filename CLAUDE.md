@@ -7,7 +7,8 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - The website is for a friend's team, **Silver Arrows STEM Racing Team** (Instagram @silverarrows_srt).
 - The team is 5 students from The International School @ ParkCity, Kuala Lumpur, **Malaysia**, competing in STEM Racing Malaysia (formerly called F1 in Schools).
 - The site exists to win sponsors and impress brand/marketing judges. The audience is Malaysian companies plus a global one.
-- Live site: https://siddharthvinod12-bit.github.io/Silver-Arrows/ (GitHub Pages, `main` branch, `/ (root)`).
+- Live site: https://silverarrows-srt.github.io/ (GitHub Pages, `main` branch, `/ (root)`).
+- Repo: `silverarrows-srt/silverarrows-srt.github.io`, in the team GitHub organization. It moved there on 1 Dec 2026 so the address does not show the owner's name. The old `siddharthvinod12-bit.github.io/Silver-Arrows/` address no longer works.
 - Prices are in **MYR (RM)** only.
 
 ## Real facts (from the team's Instagram)

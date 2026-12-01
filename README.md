@@ -1,6 +1,6 @@
 # Silver Arrows: STEM Racing Team website
 
-Live site: https://siddharthvinod12-bit.github.io/Silver-Arrows/
+Live site: https://silverarrows-srt.github.io/
 
 It is plain HTML, CSS and a little JavaScript, with no build step. GitHub Pages serves it from the `main` branch.
 
@@ -38,7 +38,7 @@ Keep the same file names and roughly the same shape, and the layout stays the sa
 
 ## Connecting a custom domain (for example silverarrows.my)
 1. Buy the domain from a registrar. For `.my` domains, use a MYNIC-accredited registrar.
-2. In the registrar's DNS settings, add a `CNAME` record for `www` that points to `siddharthvinod12-bit.github.io`.
+2. In the registrar's DNS settings, add a `CNAME` record for `www` that points to `silverarrows-srt.github.io`.
 3. For the bare domain (no www), add four `A` records pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`.
 4. On GitHub, open the repo's Settings, then Pages. Under "Custom domain", type the domain (for example `www.silverarrows.my`), click Save, and wait for the DNS check to pass.
 5. Tick "Enforce HTTPS". It can take up to a day to become available.
