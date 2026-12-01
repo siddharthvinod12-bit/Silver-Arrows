@@ -116,7 +116,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - "Back to site" on the legal pages goes back in history, so the visitor returns to the same scroll position.
 
 ## Status (update this)
-- The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
+- The redesign is live on `main` (PR #3, merged 1 Dec 2026). New work goes on branch `claude/laughing-curie-1nayu5`, then a pull request.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.
 - Contact form is live on Formspree `mrpqvndo` (own fetch code, no Formspree script, so no third-party load).
 - Taken off on 30 Nov 2026 because the team had not confirmed them: the package prices and cards, the Team section and its roles, the season goals, the process steps, the FAQ, the reply promise and the "what happens next" steps.
