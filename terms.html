@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Terms and Conditions | Silver Arrows STEM Racing Team</title>
+  <meta name="description" content="Terms for using the Silver Arrows STEM Racing Team website, including sponsorship and logos.">
+  <meta name="theme-color" content="#0e0f10">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner container">
+    <a href="index.html" class="brand" aria-label="Silver Arrows home page">
+      <img src="images/mark-white.svg" alt="" width="26" height="24" class="brand-mark">
+      <img src="images/wordline-white.svg" alt="Silver Arrows" width="150" height="14" class="brand-word">
+    </a>
+    <a href="index.html" class="doc-nav-link">Back to site</a>
+  </div>
+</header>
+
+<main id="main" class="light doc">
+  <div class="container">
+    <p class="label">Legal</p>
+    <h1 class="headline">Terms and conditions</h1>
+    <p class="updated">Last updated: 30 November 2026</p>
+
+    <h2>About these terms</h2>
+    <p>These terms apply when you use this website, run by Silver Arrows, a STEM Racing team of students from The International School @ ParkCity, Kuala Lumpur, Malaysia. By using the site you agree to them.</p>
+
+    <h2>Our content</h2>
+    <p>The Silver Arrows name, logo, car designs, renders and text on this site belong to the team. Please ask us before you reuse them.</p>
+    <p>Partner logos belong to their owners and are shown because those companies support our team. STEM Racing is a trademark of its owner. This site is not run by STEM Racing.</p>
+
+    <h2>Sponsorship</h2>
+    <ul>
+      <li>A sponsorship only starts when we and the sponsor agree the details in writing.</li>
+      <li>We will do our best to deliver every benefit we agree. If something changes, such as a competition date or rule, we will tell you and agree a fair alternative.</li>
+      <li>Logos placed on the car must follow STEM Racing competition rules, so we may need to adjust size or position.</li>
+    </ul>
+
+    <h2>Accuracy</h2>
+    <p>We work to keep this site correct and up to date, but we cannot promise it is always complete or free of errors. The site is provided as it is.</p>
+
+    <h2>Other websites</h2>
+    <p>Links to other websites, such as Instagram, are for your convenience. We are not responsible for their content or how they handle your data.</p>
+
+    <h2>Privacy</h2>
+    <p>How we handle personal data is explained in our <a href="privacy.html">privacy policy</a>.</p>
+
+    <h2>Law</h2>
+    <p>These terms are governed by the laws of Malaysia.</p>
+
+    <h2>Changes and contact</h2>
+    <p>We may update these terms. The date at the top shows the latest version. Questions? Email us at <a href="mailto:silverarrows.contact@gmail.com">silverarrows.contact@gmail.com</a>, message us on Instagram at <a href="https://www.instagram.com/silverarrows_srt/" target="_blank" rel="noopener">@silverarrows_srt</a> or use the contact form on our home page.</p>
+  </div>
+</main>
+
+<footer class="footer dark">
+  <div class="stripes stripes-thin" aria-hidden="true"></div>
+  <div class="container footer-inner">
+    <div class="footer-row">
+      <p>© <span id="year">2026</span> Silver Arrows STEM Racing Team · The International School @ ParkCity, Kuala Lumpur</p>
+      <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html" aria-current="page">Terms</a></p>
+    </div>
+    <p class="fine">A student team competing in STEM Racing Malaysia. This site is not run by STEM Racing.</p>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Coming from our home page? "Back to site" returns to the exact spot the visitor left.
+  (function () {
+    var back = document.querySelector('.doc-nav-link');
+    var ref = document.referrer;
+    if (back && location.origin && ref.indexOf(location.origin + '/') === 0 && /\/(index\.html)?(\?.*)?$/.test(ref) && history.length > 1) {
+      back.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+    }
+  })();
+</script>
+</body>
+</html>
