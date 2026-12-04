@@ -40,14 +40,13 @@
       <p class="label">Error 404</p>
       <h1>Off track.</h1>
       <p class="lead">This page does not exist. It may have moved, or the address may be wrong.</p>
-      <a class="btn" id="home" href="/Silver-Arrows/">Back to the home page</a>
+      <a class="btn" id="home" href="/">Back to the home page</a>
     </div>
   </main>
   <div class="bar" aria-hidden="true"></div>
   <script>
-    // Works on github.io/Silver-Arrows/ now and on a custom domain later.
-    var path = location.pathname;
-    document.getElementById('home').href = path.indexOf('/Silver-Arrows/') === 0 ? '/Silver-Arrows/' : '/';
+    // The site lives at the root of silverarrows-srt.github.io (and of a custom domain later), so "/" is always home.
+    document.getElementById('home').href = '/';
   </script>
 </body>
 </html>

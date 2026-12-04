@@ -7,12 +7,13 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - The website is for a friend's team, **Silver Arrows STEM Racing Team** (Instagram @silverarrows_srt).
 - The team is 5 students from The International School @ ParkCity, Kuala Lumpur, **Malaysia**, competing in STEM Racing Malaysia (formerly called F1 in Schools).
 - The site exists to win sponsors and impress brand/marketing judges. The audience is Malaysian companies plus a global one.
-- Live site: https://siddharthvinod12-bit.github.io/Silver-Arrows/ (GitHub Pages, `main` branch, `/ (root)`).
+- Live site: https://silverarrows-srt.github.io/ (GitHub Pages, `main` branch, `/ (root)`).
+- Repo: `silverarrows-srt/silverarrows-srt.github.io`, in the team GitHub organization. It moved there on 1 Dec 2026 so the address does not show the owner's name. The old `siddharthvinod12-bit.github.io/Silver-Arrows/` address no longer works.
 - Prices are in **MYR (RM)** only.
 
 ## Real facts (from the team's Instagram)
 - Slogan: "Greatness Engineered". Logo: a split arrowhead that stands for speed and aerodynamics.
-- Car: SA-X, glossy black, race number 7, drag force 0.33 N (including all variables), weight 64 g, best lap time 1.371 s, top speed 80 km/h.
+- Car: SA-X, glossy black, race number 1 (confirmed by the user, 4 Dec 2026), drag force 0.33 N (including all variables), weight 64 g, best lap time 1.371 s, top speed 80 km/h.
 - Contact: silverarrows.contact@gmail.com (from the team, 30 Nov 2026). Do not use the other address the team mentioned (silverarrows.srt@gmail.com).
 - Results: not known yet.
 - Partners:
@@ -85,7 +86,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
   - an aligned spec list (key column), the "SA-X" ghost word positioned like the poster, and gallery captions "Title, year"
   - timeline category tags, tiered partner logo sizes, a numbered mobile menu, and a 4-column footer
   - a button wipe and hover effects on pointer devices only (no stuck hover on phones)
-- Not applied: the ghost race "7" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
+- Not applied: a ghost race "1" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
 - Keep clear of Mercedes cues: no star, no teal, no AMG or Petronas wording.
 
 ## Research round 3 (Mercedes team and drivers, top teams and drivers, 30 Nov 2026)
@@ -97,7 +98,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
   - the "Email us" link pre-fills the subject "Sponsorship enquiry"
 - Needs the user's OK first:
   - a sponsor credit row in the footer of every page
-  - a ghost "7" behind the hero car (also needs the race number confirmed)
+  - a ghost "1" behind the hero car
   - a header that hides on scroll
   - moving the car or the buttons so the stats show on the first phone screen
 - Needs facts from the team: "Since YEAR" and a website link for each partner, and one real quote from a named member.
@@ -116,7 +117,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
 - "Back to site" on the legal pages goes back in history, so the visitor returns to the same scroll position.
 
 ## Status (update this)
-- The redesign is on branch `claude/laughing-curie-1nayu5`. It goes live once merged into `main`.
+- The redesign is live on `main` (PR #3, merged 1 Dec 2026). New work goes on branch `claude/laughing-curie-1nayu5`, then a pull request.
 - PR #2 (Claude skills, `claude/add-claude-skills`) is open.
 - Contact form is live on Formspree `mrpqvndo` (own fetch code, no Formspree script, so no third-party load).
 - Taken off on 30 Nov 2026 because the team had not confirmed them: the package prices and cards, the Team section and its roles, the season goals, the process steps, the FAQ, the reply promise and the "what happens next" steps.
