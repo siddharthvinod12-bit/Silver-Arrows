@@ -13,7 +13,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
 
 ## Real facts (from the team's Instagram)
 - Slogan: "Greatness Engineered". Logo: a split arrowhead that stands for speed and aerodynamics.
-- Car: SA-X, glossy black, race number 7, drag force 0.33 N (including all variables), weight 64 g, best lap time 1.371 s, top speed 80 km/h.
+- Car: SA-X, glossy black, race number 1 (confirmed by the user, 4 Dec 2026), drag force 0.33 N (including all variables), weight 64 g, best lap time 1.371 s, top speed 80 km/h.
 - Contact: silverarrows.contact@gmail.com (from the team, 30 Nov 2026). Do not use the other address the team mentioned (silverarrows.srt@gmail.com).
 - Results: not known yet.
 - Partners:
@@ -86,7 +86,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
   - an aligned spec list (key column), the "SA-X" ghost word positioned like the poster, and gallery captions "Title, year"
   - timeline category tags, tiered partner logo sizes, a numbered mobile menu, and a 4-column footer
   - a button wipe and hover effects on pointer devices only (no stuck hover on phones)
-- Not applied: the ghost race "7" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
+- Not applied: a ghost race "1" in the hero (needs the user's OK) and a "next event" line (no real upcoming date).
 - Keep clear of Mercedes cues: no star, no teal, no AMG or Petronas wording.
 
 ## Research round 3 (Mercedes team and drivers, top teams and drivers, 30 Nov 2026)
@@ -98,7 +98,7 @@ When something changes (a decision, a status, a filled-in detail), update this f
   - the "Email us" link pre-fills the subject "Sponsorship enquiry"
 - Needs the user's OK first:
   - a sponsor credit row in the footer of every page
-  - a ghost "7" behind the hero car (also needs the race number confirmed)
+  - a ghost "1" behind the hero car
   - a header that hides on scroll
   - moving the car or the buttons so the stats show on the first phone screen
 - Needs facts from the team: "Since YEAR" and a website link for each partner, and one real quote from a named member.

@@ -296,9 +296,10 @@ button { font: inherit; color: inherit; }
 .g-item picture, .g-item img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .g-item img { object-fit: cover; transition: transform 600ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .g-item:hover img { transform: scale(1.03); } }
-.g-rear { display: flex; align-items: center; justify-content: center; background: #fff; padding: 24px; }
-.g-rear picture { width: 100%; max-width: 540px; }
-.g-rear img { width: 100%; height: auto; } /* defined width reserves space before the lazy image loads */
+.g-rear { padding-top: 16px; text-align: center; } /* transparent render sits on the page, like the hero car: no empty box */
+.g-rear picture { display: block; width: 100%; max-width: 720px; margin: 0 auto; }
+.g-rear img { display: block; width: 100%; height: auto; } /* defined width reserves space before the lazy image loads */
+.g-rear .g-cap { position: static; display: inline-block; margin-top: 8px; }
 
 /* ---------- Team ---------- */
 .team { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line-dark); }
